@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resultados — Comissão de Diversidade, Cultura e Pertencimento | Waldorf Santos · versão escola</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --verde: #2D5016;
+    --verde-claro: #4A7C28;
+    --verde-medio: #6A9E3F;
+    --terra: #8B4513;
+    --ocre: #C8860A;
+    --areia: #F2E8D5;
+    --creme: #FBF7F0;
+    --quase-branco: #FEFCF8;
+    --cinza-suave: #E8E0D0;
+    --texto: #2A2018;
+    --texto-claro: #5C4A30;
+    --etnico: #8B4513;
+    --etnico-bg: #FDF0E8;
+    --genero: #2D5016;
+    --genero-bg: #EEF5E8;
+    --neuro: #1A4A6E;
+    --neuro-bg: #E8F2FA;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background-color: var(--quase-branco);
+    color: var(--texto);
+    line-height: 1.7;
+  }
+
+  /* ---- HERO ---- */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    min-height: 420px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .hero-watercolor {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 80px 40px 64px;
+    width: 100%;
+  }
+  .hero-tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 20px;
+    padding: 6px 18px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    font-weight: 500;
+    color: #fff;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 5vw, 58px);
+    line-height: 1.15;
+    margin-bottom: 16px;
+    font-weight: 700;
+    color: #fff;
+  }
+  .hero h1 em { font-style: italic; color: #B8E080; }
+  .hero-sub {
+    font-size: 17px;
+    color: rgba(255,255,255,0.82);
+    max-width: 560px;
+    margin: 0 auto 40px;
+    font-weight: 300;
+  }
+  .hero-stats { display: flex; justify-content: center; gap: 48px; flex-wrap: wrap; }
+  .hero-stat { text-align: center; }
+  .hero-stat .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    font-weight: 700;
+    color: #B8E080;
+    line-height: 1;
+  }
+  .hero-stat .lbl {
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.7);
+    margin-top: 4px;
+  }
+
+  /* ---- LAYOUT ---- */
+  .container { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+  section { padding: 64px 0; }
+  section + section { border-top: 1px solid var(--cinza-suave); }
+
+  .section-label { display: flex; align-items: center; gap: 12px; margin-bottom: 32px; }
+  .section-label .dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .section-label h2 { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 700; color: var(--texto); }
+  .section-label p { font-size: 14px; color: var(--texto-claro); margin-top: 4px; }
+
+  /* ---- EIXOS ---- */
+  .eixos-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+  .eixo-card { border-radius: 16px; padding: 28px; position: relative; overflow: hidden; }
+  .eixo-card.etnico { background: var(--etnico-bg); border: 1.5px solid #D4A574; }
+  .eixo-card.genero { background: var(--genero-bg); border: 1.5px solid #8DB86B; }
+  .eixo-card.neuro  { background: var(--neuro-bg);  border: 1.5px solid #7DB4D6; }
+  .eixo-icon { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 22px; margin-bottom: 16px; }
+  .etnico .eixo-icon { background: #F0D0B0; }
+  .genero .eixo-icon { background: #C8DFB0; }
+  .neuro  .eixo-icon { background: #B0D0E8; }
+  .eixo-card h3 { font-family: 'Playfair Display', serif; font-size: 20px; margin-bottom: 20px; }
+  .etnico h3 { color: var(--etnico); }
+  .genero h3 { color: var(--genero); }
+  .neuro  h3 { color: var(--neuro); }
+
+  /* ---- BARS ---- */
+  .bar-item { margin-bottom: 14px; }
+  .bar-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+  .bar-label { font-size: 13px; font-weight: 500; color: var(--texto); }
+  .bar-count { font-size: 13px; color: var(--texto-claro); font-weight: 600; }
+  .bar-track { height: 8px; background: rgba(0,0,0,0.08); border-radius: 4px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 4px; }
+  .etnico .bar-fill { background: linear-gradient(90deg, #C8860A, #E8A030); }
+  .genero .bar-fill { background: linear-gradient(90deg, #4A7C28, #6A9E3F); }
+  .neuro  .bar-fill { background: linear-gradient(90deg, #1A4A6E, #2E72A8); }
+
+  /* ---- BIG NUMBERS ---- */
+  .big-number-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+  .big-number-card { background: white; border: 1.5px solid var(--cinza-suave); border-radius: 14px; padding: 24px; text-align: center; }
+  .big-number-card .n { font-family: 'Playfair Display', serif; font-size: 52px; font-weight: 700; line-height: 1; margin-bottom: 8px; }
+  .big-number-card .n.green { color: var(--verde-claro); }
+  .big-number-card .n.orange { color: var(--ocre); }
+  .big-number-card .n.blue { color: var(--neuro); }
+  .big-number-card .desc { font-size: 13px; color: var(--texto-claro); line-height: 1.4; }
+
+  /* ---- BULLYING ---- */
+  .bullying-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 640px) { .bullying-grid { grid-template-columns: 1fr; } }
+  .bullying-card { background: white; border-radius: 14px; padding: 24px; border: 1.5px solid var(--cinza-suave); }
+  .bullying-card h4 { font-family: 'Playfair Display', serif; font-size: 16px; margin-bottom: 20px; color: var(--texto); }
+
+  /* ---- COMUNICAÇÃO ---- */
+  .com-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+  .com-card { border-radius: 12px; padding: 20px; border: 1.5px solid; }
+  .com-card.verde { background: #EEF5E8; border-color: #8DB86B; }
+  .com-card.amarelo { background: #FEF9E7; border-color: #D4AC0D; }
+  .com-card.vermelho { background: #FDEDEC; border-color: #E8A09A; }
+  .com-card.cinza { background: #F4F4F4; border-color: #CCC; }
+  .com-card .pct { font-family: 'Playfair Display', serif; font-size: 36px; font-weight: 700; line-height: 1; margin-bottom: 8px; }
+  .com-card.verde .pct { color: var(--genero); }
+  .com-card.amarelo .pct { color: #9A7D0A; }
+  .com-card.vermelho .pct { color: #A93226; }
+  .com-card.cinza .pct { color: #666; }
+  .com-card p { font-size: 13px; line-height: 1.4; color: var(--texto-claro); }
+
+  /* ---- QUOTES ---- */
+  .quotes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+  .quote-card { background: white; border-radius: 14px; padding: 24px; border: 1.5px solid var(--cinza-suave); position: relative; }
+  .quote-card::before { content: '\201C'; position: absolute; top: 12px; left: 20px; font-family: 'Playfair Display', serif; font-size: 60px; color: var(--cinza-suave); line-height: 1; }
+  .quote-card p { font-size: 14px; line-height: 1.65; color: var(--texto-claro); margin-top: 24px; font-style: italic; }
+  .quote-tag { display: inline-block; margin-top: 12px; background: var(--areia); border-radius: 20px; padding: 4px 12px; font-size: 11px; color: var(--texto-claro); letter-spacing: 0.5px; text-transform: uppercase; }
+
+  /* ---- DEMANDAS ---- */
+  .demanda-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .demanda-item { display: flex; gap: 16px; align-items: flex-start; background: white; border-radius: 12px; padding: 18px 20px; border: 1.5px solid var(--cinza-suave); }
+  .demanda-icon { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; margin-top: 2px; }
+  .demanda-item .di-title { font-weight: 600; font-size: 15px; margin-bottom: 4px; color: var(--texto); }
+  .demanda-item .di-desc { font-size: 13px; color: var(--texto-claro); line-height: 1.5; }
+
+  /* ---- MISC ---- */
+  .intro-text { background: var(--areia); border-left: 4px solid var(--verde-medio); border-radius: 0 12px 12px 0; padding: 24px 28px; margin-bottom: 40px; font-size: 15px; color: var(--texto-claro); line-height: 1.7; }
+  .nota-box { background: #FEF9E7; border: 1.5px solid #D4AC0D; border-radius: 12px; padding: 20px 24px; margin-top: 24px; font-size: 13px; color: #7D6608; line-height: 1.6; }
+  .nota-box strong { color: #6E5B07; }
+
+  /* ---- FOOTER ---- */
+  .footer { position: relative; overflow: hidden; text-align: center; }
+  .footer-watercolor { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .footer-content { position: relative; z-index: 2; padding: 60px 24px 52px; }
+  .footer h3 { font-family: 'Playfair Display', serif; font-size: 26px; margin-bottom: 10px; color: #fff; }
+  .footer p { font-size: 14px; color: rgba(255,255,255,0.82); max-width: 520px; margin: 0 auto; line-height: 1.7; }
+  .footer .footer-escola { margin-top: 28px; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.6); }
+
+  @media (max-width: 640px) {
+    .hero-content { padding: 56px 24px 48px; }
+    .hero-stats { gap: 28px; }
+    .hero-stat .num { font-size: 38px; }
+    section { padding: 44px 0; }
+    .eixos-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══ HERO com aquarela SVG ═══ -->
+<div class="hero">
+  <svg class="hero-watercolor" viewBox="0 0 1200 480" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <radialGradient id="hbg" cx="45%" cy="38%" r="80%">
+        <stop offset="0%" stop-color="#325A18"/>
+        <stop offset="100%" stop-color="#1A3009"/>
+      </radialGradient>
+      <!-- filtros aquarela com turbulência para bordas orgânicas -->
+      <filter id="wca" x="-25%" y="-25%" width="150%" height="150%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.032 0.024" numOctaves="5" seed="8" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="26" xChannelSelector="R" yChannelSelector="G" result="d"/>
+        <feGaussianBlur in="d" stdDeviation="4" result="b"/>
+        <feComposite in="b" in2="SourceGraphic" operator="in"/>
+      </filter>
+      <filter id="wcb" x="-25%" y="-25%" width="150%" height="150%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.042 0.031" numOctaves="4" seed="42" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="20" xChannelSelector="R" yChannelSelector="G" result="d"/>
+        <feGaussianBlur in="d" stdDeviation="5" result="b"/>
+        <feComposite in="b" in2="SourceGraphic" operator="in"/>
+      </filter>
+      <filter id="wcc" x="-25%" y="-25%" width="150%" height="150%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.026 0.019" numOctaves="6" seed="17" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="32" xChannelSelector="R" yChannelSelector="G" result="d"/>
+        <feGaussianBlur in="d" stdDeviation="6" result="b"/>
+        <feComposite in="b" in2="SourceGraphic" operator="in"/>
+      </filter>
+      <filter id="wcd" x="-25%" y="-25%" width="150%" height="150%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.05 0.038" numOctaves="3" seed="73" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="14" xChannelSelector="R" yChannelSelector="G" result="d"/>
+        <feGaussianBlur in="d" stdDeviation="3" result="b"/>
+        <feComposite in="b" in2="SourceGraphic" operator="in"/>
+      </filter>
+      <!-- textura papel -->
+      <filter id="paper">
+        <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch" result="noiseOut"/>
+        <feBlend in="SourceGraphic" in2="noiseOut" mode="multiply" result="blend"/>
+        <feComposite in="blend" in2="SourceGraphic" operator="in"/>
+      </filter>
+      <!-- vinheta -->
+      <radialGradient id="hvign" cx="50%" cy="50%" r="72%">
+        <stop offset="0%" stop-color="transparent"/>
+        <stop offset="100%" stop-color="rgba(8,18,3,0.52)"/>
+      </radialGradient>
+    </defs>
+
+    <!-- Fundo base -->
+    <rect width="1200" height="480" fill="url(#hbg)"/>
+
+    <!-- Camada 1: grandes manchas verdes escuras (corpo) -->
+    <ellipse cx="130" cy="90" rx="230" ry="165" fill="#3A6B1C" opacity="0.58" filter="url(#wca)"/>
+    <ellipse cx="990" cy="390" rx="270" ry="185" fill="#3A6B1C" opacity="0.52" filter="url(#wcb)"/>
+    <ellipse cx="610" cy="55"  rx="310" ry="125" fill="#2A5A12" opacity="0.42" filter="url(#wca)"/>
+    <ellipse cx="210" cy="410" rx="210" ry="135" fill="#264D10" opacity="0.48" filter="url(#wcc)"/>
+    <ellipse cx="1060" cy="90" rx="200" ry="148" fill="#3E721E" opacity="0.42" filter="url(#wcb)"/>
+
+    <!-- Camada 2: verde médio, luminosidade -->
+    <ellipse cx="360" cy="185" rx="290" ry="165" fill="#5A9430" opacity="0.30" filter="url(#wcb)"/>
+    <ellipse cx="830" cy="225" rx="250" ry="175" fill="#5A9430" opacity="0.26" filter="url(#wca)"/>
+    <ellipse cx="610" cy="355" rx="360" ry="145" fill="#4A7C28" opacity="0.24" filter="url(#wcc)"/>
+
+    <!-- Camada 3: ocre/terra quente -->
+    <ellipse cx="75"  cy="345" rx="165" ry="105" fill="#8B6020" opacity="0.20" filter="url(#wcb)"/>
+    <ellipse cx="1110" cy="205" rx="155" ry="115" fill="#7A5218" opacity="0.18" filter="url(#wca)"/>
+    <ellipse cx="460" cy="440" rx="210" ry="82"  fill="#9A7030" opacity="0.16" filter="url(#wcd)"/>
+    <ellipse cx="750" cy="420" rx="180" ry="65"  fill="#C8860A" opacity="0.10" filter="url(#wcb)"/>
+
+    <!-- Camada 4: luz verde-clara (destaques aquarela) -->
+    <ellipse cx="610" cy="245" rx="185" ry="105" fill="#7ABB40" opacity="0.13" filter="url(#wca)"/>
+    <ellipse cx="910" cy="105" rx="145" ry="92"  fill="#88CC44" opacity="0.11" filter="url(#wcb)"/>
+    <ellipse cx="290" cy="310" rx="130" ry="78"  fill="#6AAA34" opacity="0.12" filter="url(#wcd)"/>
+
+    <!-- Textura de papel sutil -->
+    <rect width="1200" height="480" fill="rgba(255,252,240,0.04)" filter="url(#paper)"/>
+
+    <!-- Vinheta -->
+    <rect width="1200" height="480" fill="url(#hvign)"/>
+  </svg>
+
+  <div class="hero-content">
+    <div class="hero-tag">Escola Waldorf Santos · 2025</div>
+    <h1>Formulário para<br><em>as Famílias</em></h1>
+    <p class="hero-sub">Comissão de Diversidade, Cultura e Pertencimento — Resultados da pesquisa com membros da nossa comunidade</p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="num">70</div>
+        <div class="lbl">membros respondentes</div>
+      </div>
+      <div class="hero-stat">
+        <div class="num">3</div>
+        <div class="lbl">eixos temáticos</div>
+      </div>
+      <div class="hero-stat">
+        <div class="num">89%</div>
+        <div class="lbl">consideram os temas relevantes</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ CONTEÚDO ═══ -->
+<div class="container">
+
+  <!-- INTRO -->
+  <section>
+    <div class="intro-text">
+      Este formulário foi desenvolvido pela <strong>Comissão de Diversidade, Cultura e Pertencimento</strong> da Escola Waldorf Santos com o objetivo de mapear as percepções e demandas da nossa comunidade em torno de três eixos principais: <strong>Étnico-Racial</strong>, <strong>Gênero e Orientação Sexual</strong> e <strong>Neurodiversidade e PCDs</strong>. As 70 respostas foram preenchidas individualmente por pais e mães — o que significa que pode ter havido mais de um respondente por núcleo familiar. Os resultados aqui apresentados serão a base para as próximas ações da Comissão.
+    </div>
+
+    <div class="section-label">
+      <span class="dot" style="background:#8B7355"></span>
+      <div>
+        <h2>Quem respondeu</h2>
+        <p>Perfil dos membros participantes</p>
+      </div>
+    </div>
+
+    <div class="big-number-grid">
+      <div class="big-number-card">
+        <div class="n green">70</div>
+        <div class="desc">respostas individuais de pais e mães</div>
+      </div>
+      <div class="big-number-card">
+        <div class="n blue">35–49</div>
+        <div class="desc">faixa etária predominante dos respondentes</div>
+      </div>
+      <div class="big-number-card">
+        <div class="n orange">69</div>
+        <div class="desc">de 70 respondentes são brasileiros/as</div>
+      </div>
+      <div class="big-number-card">
+        <div class="n green" style="font-size:40px">Maioria</div>
+        <div class="desc">núcleos familiares de 3 a 4 membros (pai, mãe e filhos/as)</div>
+      </div>
+    </div>
+
+    <div style="margin-top:20px; padding:20px; background:white; border-radius:14px; border:1.5px solid var(--cinza-suave);">
+      <div style="font-size:13px; color:var(--texto-claro); margin-bottom:14px; font-weight:500;">Gênero dos respondentes</div>
+      <div class="bar-item">
+        <div class="bar-header"><span class="bar-label">Feminino (mães)</span><span class="bar-count">~56 respostas</span></div>
+        <div class="bar-track"><div class="bar-fill genero" style="width:80%"></div></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-header"><span class="bar-label">Masculino (pais)</span><span class="bar-count">~15 respostas</span></div>
+        <div class="bar-track"><div class="bar-fill neuro" style="width:21%"></div></div>
+      </div>
+      <div style="font-size:12px; color:var(--texto-claro); margin-top:8px;">⚠ Dados aproximados após normalização das entradas (variações de grafia e idioma). Um mesmo núcleo familiar pode ter mais de um respondente.</div>
+    </div>
+  </section>
+
+  <!-- RELEVÂNCIA -->
+  <section>
+    <div class="section-label">
+      <span class="dot" style="background: var(--verde-claro)"></span>
+      <div>
+        <h2>Relevância percebida</h2>
+        <p>Como os membros da comunidade avaliam a necessidade de ações nos três eixos</p>
+      </div>
+    </div>
+
+    <div class="eixos-grid">
+
+      <div class="eixo-card etnico">
+        <div class="eixo-icon">🌍</div>
+        <h3>Étnico-Racial</h3>
+        <div class="bar-item">
+          <div class="bar-header"><span class="bar-label">Relevante / Essencial</span><span class="bar-count">63 / 70</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:90%"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-header"><span class="bar-label">Indiferente</span><span class="bar-count">3 / 70</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:4%"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-header"><span class="bar-label">Não relevante</span><span class="bar-count">2 / 70</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:3%"></div></div>
+        </div>
+        <div style="margin-top:16px; padding:12px; background:rgba(139,69,19,0.07); border-radius:8px; font-size:12px; color:var(--etnico);">
+          <strong>90% dos respondentes</strong> considera relevante ou essencial desenvolver ações sobre raça e etnia na escola.
+        </div>
+      </div>
+
+      <div class="eixo-card neuro">
+        <div class="eixo-icon">🧠</div>
+        <h3>Neurodiversidade e PCDs</h3>
+        <div class="bar-item">
+          <div class="bar-header"><span class="bar-label">Relevante / Essencial / Muito relevante</span><span class="bar-count">65 / 70</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:93%"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-header"><span class="bar-label">Indiferente</span><span class="bar-count">1 / 70</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:1.5%"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-header"><span class="bar-label">Não relevante</span><span class="bar-count">1 / 70</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:1.5%"></div></div>
+        </div>
+        <div style="margin-top:16px; padding:12px; background:rgba(26,74,110,0.07); border-radius:8px; font-size:12px; color:var(--neuro);">
+          <strong>93% dos respondentes</strong> vê como relevante ou urgente ações sobre neurodiversidade e inclusão de PCDs.
+        </div>
+      </div>
+
+      <div class="eixo-card genero">
+        <div class="eixo-icon">⚤</div>
+        <h3>Gênero e Orientação Sexual</h3>
+        <div class="bar-item">
+          <div class="bar-header"><span class="bar-label">Relevante / Essencial</span><span class="bar-count">53 / 70</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:76%"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-header"><span class="bar-label">Não relevante</span><span class="bar-count">7 / 70</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:10%"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-header"><span class="bar-label">Depende da abordagem/idade</span><span class="bar-count">~8 / 70</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:11%"></div></div>
+        </div>
+        <div style="margin-top:16px; padding:12px; background:rgba(45,80,22,0.07); border-radius:8px; font-size:12px; color:var(--genero);">
+          <strong>76% apoia</strong> ações na escola. Há nuances importantes: parte dos respondentes questiona a abordagem e a faixa etária adequada.
+        </div>
+      </div>
+
+    </div>
+
+    <div class="nota-box" style="margin-top:20px;">
+      <strong>📌 Ponto de atenção — Gênero e Orientação Sexual:</strong> Embora a maioria apoie o tema, esta é a área com maior polarização. As principais ressalvas incluem: a crença de que o tema é de responsabilidade das famílias; a preocupação com a adequação etária; e o desejo de que a abordagem escolar seja feita sem direcionamento político. A Comissão deve considerar essa diversidade de opiniões ao planejar as ações.
+    </div>
+  </section>
+
+  <!-- BULLYING -->
+  <section>
+    <div class="section-label">
+      <span class="dot" style="background: #C0392B"></span>
+      <div>
+        <h2>Preconceito, Violência e Bullying</h2>
+        <p>Percepção e vivências relatadas pelos membros da comunidade</p>
+      </div>
+    </div>
+
+    <div class="bullying-grid">
+      <div class="bullying-card">
+        <h4>Você identifica situações na escola?</h4>
+        <div class="bar-item">
+          <div class="bar-header"><span class="bar-label" style="color:#E67E22">Algumas vezes</span><span class="bar-count">37 (53%)</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:53%; background: linear-gradient(90deg, #E67E22, #F0A050);"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-header"><span class="bar-label">Não tenho conhecimento</span><span class="bar-count">23 (33%)</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:33%; background: #CCC;"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-header"><span class="bar-label" style="color:#C0392B">Com frequência</span><span class="bar-count">5 (7%)</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:7%; background: linear-gradient(90deg, #C0392B, #E04040);"></div></div>
+        </div>
+        <div style="margin-top:16px; font-size:13px; color:var(--texto-claro);">
+          ⚠ <strong>60% dos respondentes</strong> já identificaram situações de alguma forma dentro da escola.
+        </div>
+      </div>
+
+      <div class="bullying-card">
+        <h4>Você já vivenciou ou testemunhou?</h4>
+        <div class="bar-item">
+          <div class="bar-header"><span class="bar-label">Não tenho conhecimento</span><span class="bar-count">33 (47%)</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:47%; background: #CCC;"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-header"><span class="bar-label" style="color:#E67E22">Algumas vezes</span><span class="bar-count">26 (37%)</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:37%; background: linear-gradient(90deg, #E67E22, #F0A050);"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-header"><span class="bar-label" style="color:#C0392B">Com frequência / Sim</span><span class="bar-count">~11 (16%)</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:16%; background: linear-gradient(90deg, #C0392B, #E04040);"></div></div>
+        </div>
+        <div style="margin-top:16px; font-size:13px; color:var(--texto-claro);">
+          ⚠ <strong>53% dos respondentes</strong> já vivenciaram ou testemunharam diretamente alguma situação.
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:28px;">
+      <div style="font-size:15px; font-weight:600; margin-bottom:16px; color:var(--texto);">Principais tipos de situações relatadas</div>
+      <ul class="demanda-list">
+        <li class="demanda-item" style="padding:14px 20px;">
+          <div class="demanda-icon" style="background:#FDEDEC">🚷</div>
+          <div><div class="di-title">Exclusão e formação de "panelinhas"</div></div>
+        </li>
+        <li class="demanda-item" style="padding:14px 20px;">
+          <div class="demanda-icon" style="background:#FEF9E7">🧒</div>
+          <div><div class="di-title">Agressões verbais e físicas entre crianças</div></div>
+        </li>
+        <li class="demanda-item" style="padding:14px 20px;">
+          <div class="demanda-icon" style="background:#EEF5E8">⚤</div>
+          <div><div class="di-title">Dinâmicas de gênero entre crianças</div></div>
+        </li>
+        <li class="demanda-item" style="padding:14px 20px;">
+          <div class="demanda-icon" style="background:#E8F2FA">🧠</div>
+          <div><div class="di-title">Crianças neurodivergentes sem acolhimento</div></div>
+        </li>
+        <li class="demanda-item" style="padding:14px 20px;">
+          <div class="demanda-icon" style="background:#FDF0E8">🌍</div>
+          <div><div class="di-title">Preconceito de classe social</div></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- VOZES -->
+  <section>
+    <div class="section-label">
+      <span class="dot" style="background:#8B7355"></span>
+      <div>
+        <h2>Vozes da comunidade</h2>
+        <p>Algumas das contribuições e sugestões compartilhadas pelos membros</p>
+      </div>
+    </div>
+
+    <div class="quotes-grid">
+      <div class="quote-card">
+        <p>A comissão deve ser formada por 1 representante de cada diversidade a ser acolhida pela escola para que as ações partam da opinião de alguém que tem esse lugar de fala.</p>
+        <span class="quote-tag">Representatividade</span>
+      </div>
+      <div class="quote-card">
+        <p>Entendo que a escola deva ser um espaço seguro para todas as crianças e que qualquer tipo de violência e/ou discriminação não possa ser tolerada.</p>
+        <span class="quote-tag">Segurança</span>
+      </div>
+      <div class="quote-card">
+        <p>Precisamos trazer a todos os pais para que percebam seus filhos, perguntem sobre os amigos e como estão as relações para entender se existe bullying e preconceitos.</p>
+        <span class="quote-tag">Família ativa</span>
+      </div>
+      <div class="quote-card">
+        <p>Precisamos orientar professores e familiares sobre neurodivergência, com estratégias de manejo no contexto escolar eficazes — a escola e a família precisam trabalhar juntas.</p>
+        <span class="quote-tag">Neurodiversidade</span>
+      </div>
+      <div class="quote-card">
+        <p>A convivência das crianças típicas com crianças atípicas é muito enriquecedora, principalmente na normalização de que cada pessoa tem uma velocidade, um ritmo, um tempo.</p>
+        <span class="quote-tag">Inclusão</span>
+      </div>
+      <div class="quote-card">
+        <p>Seria ótimo se a comissão zelasse pelo fiel cumprimento da lei 10.639, que torna obrigatório o ensino sobre História e Cultura Afro-Brasileira.</p>
+        <span class="quote-tag">Étnico-racial</span>
+      </div>
+      <div class="quote-card">
+        <p>Gostaria de um canal em que pudéssemos comunicar o que nos incomoda. Falta um processo mais estruturado — não sabia para quem nem como recorrer.</p>
+        <span class="quote-tag">Canal de comunicação</span>
+      </div>
+      <div class="quote-card">
+        <p>Gostaria que esses temas fossem mais discutidos entre os adultos da comunidade. Quando os adultos se despem de seus preconceitos, ensinam também seus filhos a se comportar assim.</p>
+        <span class="quote-tag">Adultos como exemplo</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEMANDAS -->
+  <section>
+    <div class="section-label">
+      <span class="dot" style="background:var(--verde)"></span>
+      <div>
+        <h2>Demandas identificadas</h2>
+        <p>O que emerge das respostas como prioridade de ação</p>
+      </div>
+    </div>
+
+    <ul class="demanda-list">
+      <li class="demanda-item">
+        <div class="demanda-icon" style="background:#EEF5E8">📢</div>
+        <div>
+          <div class="di-title">Criar canais claros de comunicação e protocolos</div>
+          <div class="di-desc">A comunidade aponta a necessidade de um canal acessível e transparente, com protocolos de prevenção e resposta ao preconceito e bullying — construído de forma conjunta entre a Comissão e a escola.</div>
+        </div>
+      </li>
+      <li class="demanda-item">
+        <div class="demanda-icon" style="background:#E8F2FA">🎓</div>
+        <div>
+          <div class="di-title">Capacitação do corpo docente e equipe escolar</div>
+          <div class="di-desc">Diversos respondentes apontam que professores precisam de formação sobre neurodiversidade, diversidade étnico-racial e manejo de situações de bullying e exclusão dentro das salas.</div>
+        </div>
+      </li>
+      <li class="demanda-item">
+        <div class="demanda-icon" style="background:#FDF0E8">👨‍👩‍👧‍👦</div>
+        <div>
+          <div class="di-title">Engajar e formar as famílias</div>
+          <div class="di-desc">Pedidos recorrentes por palestras, rodas de conversa, oficinas e bibliografias recomendadas para que os membros das famílias também se engajem nas temáticas. Muitos pais e mães reconhecem que o trabalho precisa começar em casa.</div>
+        </div>
+      </li>
+      <li class="demanda-item">
+        <div class="demanda-icon" style="background:#FDEDEC">🌱</div>
+        <div>
+          <div class="di-title">Olhar especial para alunos bolsistas (CEBAS)</div>
+          <div class="di-desc">Múltiplos membros relataram preconceito de classe social, especialmente envolvendo alunos com bolsa. Sugere-se um processo de acolhimento às famílias CEBAS e atenção à integração dessas crianças.</div>
+        </div>
+      </li>
+      <li class="demanda-item">
+        <div class="demanda-icon" style="background:#EEF5E8">📚</div>
+        <div>
+          <div class="di-title">Ações sobre diversidade étnico-racial em sala</div>
+          <div class="di-desc">Os respondentes pedem visibilidade às ações já existentes e cobram o cumprimento da Lei 10.639/03. Sugestões incluem grupos de leitura e espaços de reflexão para a comunidade.</div>
+        </div>
+      </li>
+      <li class="demanda-item">
+        <div class="demanda-icon" style="background:#E8F2FA">🧩</div>
+        <div>
+          <div class="di-title">Estrutura real de inclusão para neurodivergentes e PCDs</div>
+          <div class="di-desc">Além de boa vontade, os membros pedem estrutura: auxiliares em sala, capacitação e parceria real escola-família para criação de estratégias de manejo adequadas ao perfil de cada criança.</div>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+</div>
+
+<!-- ═══ FOOTER com aquarela SVG ═══ -->
+<div class="footer">
+  <svg class="footer-watercolor" viewBox="0 0 1200 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <linearGradient id="fbg" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#1E3A0C"/>
+        <stop offset="50%" stop-color="#2D5016"/>
+        <stop offset="100%" stop-color="#1A2E0A"/>
+      </linearGradient>
+      <filter id="fwca" x="-25%" y="-25%" width="150%" height="150%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.036 0.026" numOctaves="5" seed="99" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="22" xChannelSelector="R" yChannelSelector="G" result="d"/>
+        <feGaussianBlur in="d" stdDeviation="4.5" result="b"/>
+        <feComposite in="b" in2="SourceGraphic" operator="in"/>
+      </filter>
+      <filter id="fwcb" x="-25%" y="-25%" width="150%" height="150%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.048 0.036" numOctaves="4" seed="55" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="17" xChannelSelector="R" yChannelSelector="G" result="d"/>
+        <feGaussianBlur in="d" stdDeviation="5.5" result="b"/>
+        <feComposite in="b" in2="SourceGraphic" operator="in"/>
+      </filter>
+      <filter id="fwcc" x="-25%" y="-25%" width="150%" height="150%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.028 0.02" numOctaves="6" seed="33" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="30" xChannelSelector="R" yChannelSelector="G" result="d"/>
+        <feGaussianBlur in="d" stdDeviation="6" result="b"/>
+        <feComposite in="b" in2="SourceGraphic" operator="in"/>
+      </filter>
+      <radialGradient id="fvign" cx="50%" cy="50%" r="75%">
+        <stop offset="0%" stop-color="transparent"/>
+        <stop offset="100%" stop-color="rgba(8,18,3,0.55)"/>
+      </radialGradient>
+    </defs>
+
+    <rect width="1200" height="300" fill="url(#fbg)"/>
+
+    <!-- Verde escuro -->
+    <ellipse cx="95"  cy="65"  rx="205" ry="125" fill="#3A6B1C" opacity="0.55" filter="url(#fwca)"/>
+    <ellipse cx="1090" cy="245" rx="225" ry="135" fill="#3A6B1C" opacity="0.50" filter="url(#fwcb)"/>
+    <ellipse cx="585" cy="22"  rx="285" ry="92"  fill="#2A5A12" opacity="0.38" filter="url(#fwca)"/>
+    <ellipse cx="305" cy="265" rx="235" ry="105" fill="#4A7C28" opacity="0.32" filter="url(#fwcb)"/>
+    <ellipse cx="895" cy="65"  rx="195" ry="115" fill="#5A8C30" opacity="0.30" filter="url(#fwcc)"/>
+
+    <!-- Terra/ocre -->
+    <ellipse cx="195" cy="205" rx="165" ry="92"  fill="#7A5010" opacity="0.22" filter="url(#fwcb)"/>
+    <ellipse cx="955" cy="165" rx="182" ry="82"  fill="#8B6820" opacity="0.20" filter="url(#fwca)"/>
+    <ellipse cx="625" cy="265" rx="265" ry="72"  fill="#9A7828" opacity="0.17" filter="url(#fwcc)"/>
+    <ellipse cx="755" cy="225" rx="150" ry="60"  fill="#C8860A" opacity="0.12" filter="url(#fwcb)"/>
+
+    <!-- Verde claro luminoso -->
+    <ellipse cx="605" cy="155" rx="205" ry="92"  fill="#7ABB40" opacity="0.12" filter="url(#fwca)"/>
+    <ellipse cx="285" cy="115" rx="140" ry="78"  fill="#6AAA34" opacity="0.11" filter="url(#fwcb)"/>
+
+    <rect width="1200" height="300" fill="url(#fvign)"/>
+  </svg>
+
+  <div class="footer-content">
+    <h3>Obrigada a todos os membros</h3>
+    <p>A participação de 70 pais e mães nesta pesquisa é um sinal de que nossa comunidade quer construir uma escola mais justa, acolhedora e plural. Os resultados aqui apresentados são o ponto de partida para as ações da Comissão em 2025 e 2026.</p>
+    <div class="footer-escola">Comissão de Diversidade, Cultura e Pertencimento · Escola Waldorf Santos</div>
+  </div>
+</div>
+
+</body>
+</html>
